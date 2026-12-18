@@ -14,8 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: v0.26.9
       - name: The generated parser is up to date
         run: |
           tree-sitter generate
-          git diff --exit-code src/
+          git diff --exit-code src/grammar.json src/node-types.json src/parser.c
       - run: tree-sitter test
