@@ -1,0 +1,28 @@
+enum role { admin, member }
+// <- keyword
+//   ^ type
+//          ^ constant
+
+table users @comment("people") {
+// <- keyword
+//    ^ type
+//          ^ attribute
+//                   ^ string
+  id    serial @id
+//^ property
+//      ^ type.builtin
+//              ^ attribute
+  role  role?  @default(now())
+//          ^ operator
+//                      ^ function
+  org   integer -> orgs.id
+//              ^ operator
+//                 ^ type
+  @@index(org) @name("i")
+//^ attribute
+//  ^ attribute
+}
+
+view v { id integer } as (select 1)
+//                    ^ keyword
+//                               ^ number

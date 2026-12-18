@@ -1,0 +1,154 @@
+================================================================================
+Enum, table and view
+================================================================================
+
+// accounts
+enum shop.`My Role` { a, "b c" }
+
+table users @comment("x") {
+  id   serial              @id
+  role shop.`My Role`[]?   @default(a)
+  org  integer -> orgs.id @on_delete(cascade)
+  @@index(lower(name)) @name("i")
+}
+
+view v { id integer } as (select 1 from t where a = 'x')
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (enum
+    (qualified_name
+      (identifier)
+      (quoted_identifier))
+    (enum_value
+      (identifier))
+    (enum_value
+      (string)))
+  (table
+    (qualified_name
+      (identifier))
+    (attribute
+      (identifier)
+      (arguments
+        (string)))
+    (body
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)
+            (quoted_identifier))
+          (array)
+          (nullable))
+        (attribute
+          (identifier)
+          (arguments
+            (identifier))))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (reference
+          (qualified_name
+            (identifier)
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (identifier))))
+      (table_attribute
+        (identifier)
+        (arguments
+          (identifier)
+          (arguments
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (string))))))
+  (view
+    (qualified_name
+      (identifier))
+    (body
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))))
+    (sql
+      (identifier)
+      (number)
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier)
+      (punctuation)
+      (sql_string))))
+
+================================================================================
+Role and a column named like a keyword
+================================================================================
+
+role app_user @login
+
+table t {
+  table text
+  view  text? @default('x'::text)
+  @@foreign_key(a, b) -> other(a, b) @name("t_fk")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (role
+    (identifier)
+    (attribute
+      (identifier)))
+  (table
+    (qualified_name
+      (identifier))
+    (body
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier))))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier))
+          (nullable))
+        (attribute
+          (identifier)
+          (arguments
+            (sql_string)
+            (punctuation)
+            (identifier))))
+      (table_attribute
+        (identifier)
+        (arguments
+          (identifier)
+          (punctuation)
+          (identifier))
+        (reference
+          (qualified_name
+            (identifier))
+          (arguments
+            (identifier)
+            (punctuation)
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (string)))))))
