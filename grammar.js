@@ -13,6 +13,9 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
+  // src/scanner.c: they need a closing tag that matches the opening one, and nesting.
+  externals: ($) => [$.sql_dollar_string, $.sql_block_comment, $._error_sentinel],
+
   word: ($) => $.identifier,
 
   rules: {
@@ -91,17 +94,20 @@ module.exports = grammar({
         $.arguments,
         $.string,
         $.sql_string,
+        $.sql_dollar_string,
         $.quoted_identifier,
         $.number,
-        $.identifier,
+        alias($._sql_identifier, $.identifier),
         $.punctuation,
         alias($._slashes, $.punctuation),
         $.sql_comment,
+        $.sql_block_comment,
       ),
 
     // Inside ( ) the text is SQL, as mizzle reads it: `//` is SQL (not a comment) and
     // `--` starts a SQL comment, whose `)` closes nothing. Their precedence beats the
-    // `//` comment, which is only valid outside ( ).
+    // `//` comment, which is only valid outside ( ). A `--` or `)` in a string or a /* */
+    // comment is text, and a name may have any letters and `$`.
     _slashes: (_) => token(prec(1, "//")),
 
     sql_comment: (_) => token(prec(1, seq("--", /[^\n]*/))),
@@ -112,15 +118,24 @@ module.exports = grammar({
 
     identifier: (_) => /[A-Za-z_][A-Za-z0-9_]*/,
 
+    _sql_identifier: (_) => /[\p{L}\p{Nl}\p{No}_][\p{L}\p{N}_$]*/,
+
     quoted_identifier: (_) => token(seq("`", repeat(choice(/[^`\n]/, "``")), "`")),
 
     string: (_) => token(seq('"', repeat(choice(/[^"\\\n]/, /\\./)), '"')),
 
-    sql_string: (_) => token(seq("'", repeat(choice(/[^'\n]/, "''")), "'")),
+    sql_string: (_) =>
+      token(
+        choice(
+          seq("'", repeat(choice(/[^'\n]/, "''")), "'"),
+          seq(/[Ee]'/, repeat(choice(/[^'\\\n]/, /\\./, "''")), "'"),
+        ),
+      ),
 
-    number: (_) => /\d+(\.\d+)?/,
+    number: (_) => /\p{Nd}+(\.\p{Nd}+)?/, // any digits, as mizzle reads them
 
-    punctuation: (_) => token(prec(-1, /[^()\s"'`A-Za-z0-9_]+/)),
+    // One character at a time, so that a -- or /* right after an operator starts a comment.
+    punctuation: (_) => token(prec(-1, /[^()\s"'`\p{L}\p{N}_]/)),
 
     comment: (_) => token(seq("//", /[^\n]*/)),
   },

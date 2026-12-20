@@ -35,3 +35,19 @@ table c {
 //          ^ operator
 //             ^ number
 }
+
+table d {
+  a text @default($$ -- not ) $$)
+//                 ^ string
+  b text @default($tag$ two
+    -- lines ) $tag$)
+//  ^ string
+  c int @default(0 /* x ) /* -- */ */)
+//                    ^ comment
+//                            ^ comment
+  e text @default(E'it\'s -- )')
+//                        ^ string
+  @@check(naïve$x(prix_é) > 0)
+//        ^ function
+//                        ^ operator
+}

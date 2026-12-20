@@ -134,6 +134,7 @@ table t {
           (arguments
             (sql_string)
             (punctuation)
+            (punctuation)
             (identifier))))
       (table_attribute
         (identifier)
@@ -189,5 +190,81 @@ table t {
           (identifier)
           (punctuation)
           (number)
+          (punctuation)
+          (number))))))
+
+================================================================================
+$$ strings, /* */ comments and E'' strings inside ( )
+================================================================================
+
+table t {
+  a text @default($$ -- not ) $$)
+  b text @default($tag$ two
+    -- lines ) $$ $tag$) @comment("b")
+  c int @default(0+/* x ) /* nested -- */ */)
+  d text @default(E'it\'s -- )')
+  @@check(prix_é > $1 AND naïve$x(1) > 0)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (qualified_name
+      (identifier))
+    (body
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (sql_dollar_string))))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (sql_dollar_string)))
+        (attribute
+          (identifier)
+          (arguments
+            (string))))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (number)
+            (punctuation)
+            (sql_block_comment))))
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (sql_string))))
+      (table_attribute
+        (identifier)
+        (arguments
+          (identifier)
+          (punctuation)
+          (punctuation)
+          (number)
+          (identifier)
+          (identifier)
+          (arguments
+            (number))
           (punctuation)
           (number))))))

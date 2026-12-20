@@ -510,6 +510,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "sql_dollar_string"
+        },
+        {
+          "type": "SYMBOL",
           "name": "quoted_identifier"
         },
         {
@@ -517,8 +521,13 @@
           "name": "number"
         },
         {
-          "type": "SYMBOL",
-          "name": "identifier"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_sql_identifier"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -536,6 +545,10 @@
         {
           "type": "SYMBOL",
           "name": "sql_comment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "sql_block_comment"
         }
       ]
     },
@@ -612,6 +625,10 @@
       "type": "PATTERN",
       "value": "[A-Za-z_][A-Za-z0-9_]*"
     },
+    "_sql_identifier": {
+      "type": "PATTERN",
+      "value": "[\\p{L}\\p{Nl}\\p{No}_][\\p{L}\\p{N}_$]*"
+    },
     "quoted_identifier": {
       "type": "TOKEN",
       "content": {
@@ -679,38 +696,76 @@
     "sql_string": {
       "type": "TOKEN",
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
-            "type": "STRING",
-            "value": "'"
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "PATTERN",
-                  "value": "[^'\\n]"
-                },
-                {
-                  "type": "STRING",
-                  "value": "''"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "'"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[^'\\n]"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "''"
+                    }
+                  ]
                 }
-              ]
-            }
+              },
+              {
+                "type": "STRING",
+                "value": "'"
+              }
+            ]
           },
           {
-            "type": "STRING",
-            "value": "'"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[Ee]'"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[^'\\\\\\n]"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "\\\\."
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "''"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "STRING",
+                "value": "'"
+              }
+            ]
           }
         ]
       }
     },
     "number": {
       "type": "PATTERN",
-      "value": "\\d+(\\.\\d+)?"
+      "value": "\\p{Nd}+(\\.\\p{Nd}+)?"
     },
     "punctuation": {
       "type": "TOKEN",
@@ -719,7 +774,7 @@
         "value": -1,
         "content": {
           "type": "PATTERN",
-          "value": "[^()\\s\"'`A-Za-z0-9_]+"
+          "value": "[^()\\s\"'`\\p{L}\\p{N}_]"
         }
       }
     },
@@ -752,7 +807,20 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "sql_dollar_string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "sql_block_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_error_sentinel"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

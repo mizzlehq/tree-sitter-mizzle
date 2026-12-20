@@ -28,7 +28,15 @@
           "named": true
         },
         {
+          "type": "sql_block_comment",
+          "named": true
+        },
+        {
           "type": "sql_comment",
+          "named": true
+        },
+        {
+          "type": "sql_dollar_string",
           "named": true
         },
         {
@@ -322,7 +330,15 @@
           "named": true
         },
         {
+          "type": "sql_block_comment",
+          "named": true
+        },
+        {
           "type": "sql_comment",
+          "named": true
+        },
+        {
+          "type": "sql_dollar_string",
           "named": true
         },
         {
@@ -563,7 +579,15 @@
     "named": false
   },
   {
+    "type": "sql_block_comment",
+    "named": true
+  },
+  {
     "type": "sql_comment",
+    "named": true
+  },
+  {
+    "type": "sql_dollar_string",
     "named": true
   },
   {
