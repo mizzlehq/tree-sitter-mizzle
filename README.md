@@ -21,7 +21,8 @@ It gives editors colors for `.mizzle` files. The
 - `queries/injections.scm`: the query of a view is SQL.
 
 The grammar is loose on purpose: text inside `( )` is SQL or a list of names, and it is
-only balanced on parentheses. For errors and formatting, use `mizzle lsp` and
+only balanced on parentheses. Inside `( )`, `--` starts a SQL comment and `//` is SQL,
+as mizzle reads it; outside, `//` starts a comment. For errors and formatting, use `mizzle lsp` and
 `mizzle format`.
 
 ## Develop

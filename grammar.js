@@ -95,7 +95,16 @@ module.exports = grammar({
         $.number,
         $.identifier,
         $.punctuation,
+        alias($._slashes, $.punctuation),
+        $.sql_comment,
       ),
+
+    // Inside ( ) the text is SQL, as mizzle reads it: `//` is SQL (not a comment) and
+    // `--` starts a SQL comment, whose `)` closes nothing. Their precedence beats the
+    // `//` comment, which is only valid outside ( ).
+    _slashes: (_) => token(prec(1, "//")),
+
+    sql_comment: (_) => token(prec(1, seq("--", /[^\n]*/))),
 
     qualified_name: ($) => sep($._name, "."),
 

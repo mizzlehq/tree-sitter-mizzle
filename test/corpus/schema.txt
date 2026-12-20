@@ -152,3 +152,42 @@ table t {
           (identifier)
           (arguments
             (string)))))))
+
+================================================================================
+Comments inside parentheses are SQL comments
+================================================================================
+
+// a mizzle comment
+table t {
+  a int @default(
+    0 -- zero (kept)
+  )
+  @@check(a // 2 > 0)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (table
+    (qualified_name
+      (identifier))
+    (body
+      (column
+        (identifier)
+        (type
+          (qualified_name
+            (identifier)))
+        (attribute
+          (identifier)
+          (arguments
+            (number)
+            (sql_comment))))
+      (table_attribute
+        (identifier)
+        (arguments
+          (identifier)
+          (punctuation)
+          (number)
+          (punctuation)
+          (number))))))

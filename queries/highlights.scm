@@ -1,6 +1,6 @@
 ["enum" "table" "view" "role" "as"] @keyword
 
-(comment) @comment
+[(comment) (sql_comment)] @comment
 
 [(string) (sql_string)] @string
 

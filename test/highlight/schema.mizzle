@@ -26,3 +26,12 @@ table users @comment("people") {
 view v { id integer } as (select 1)
 //                    ^ keyword
 //                               ^ number
+
+table c {
+  a int @default(0 -- zero
+//                 ^ comment
+  )
+  @@check(a // 2 > 0)
+//          ^ operator
+//             ^ number
+}

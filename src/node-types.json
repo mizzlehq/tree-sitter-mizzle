@@ -28,6 +28,10 @@
           "named": true
         },
         {
+          "type": "sql_comment",
+          "named": true
+        },
+        {
           "type": "sql_string",
           "named": true
         },
@@ -182,6 +186,11 @@
     }
   },
   {
+    "type": "punctuation",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "qualified_name",
     "named": true,
     "fields": {},
@@ -310,6 +319,10 @@
         },
         {
           "type": "quoted_identifier",
+          "named": true
+        },
+        {
+          "type": "sql_comment",
           "named": true
         },
         {
@@ -497,6 +510,10 @@
     "named": false
   },
   {
+    "type": "//",
+    "named": false
+  },
+  {
     "type": "@",
     "named": false
   },
@@ -538,16 +555,16 @@
     "named": true
   },
   {
-    "type": "punctuation",
-    "named": true
-  },
-  {
     "type": "quoted_identifier",
     "named": true
   },
   {
     "type": "role",
     "named": false
+  },
+  {
+    "type": "sql_comment",
+    "named": true
   },
   {
     "type": "sql_string",
