@@ -203,7 +203,7 @@ table t {
     -- lines ) $$ $tag$) @comment("b")
   c int @default(0+/* x ) /* nested -- */ */)
   d text @default(E'it\'s -- )')
-  @@check(prix_é > $1 AND naïve$x(1) > 0)
+  @@check(prix_é > $1 AND हिन्दी$x(1) > 0)
 }
 
 --------------------------------------------------------------------------------

@@ -627,7 +627,7 @@
     },
     "_sql_identifier": {
       "type": "PATTERN",
-      "value": "[\\p{L}\\p{Nl}\\p{No}_][\\p{L}\\p{N}_$]*"
+      "value": "[\\p{L}\\p{Nl}\\p{No}_][\\p{L}\\p{N}\\p{M}\\u200c\\u200d_$]*"
     },
     "quoted_identifier": {
       "type": "TOKEN",

@@ -118,7 +118,7 @@ module.exports = grammar({
 
     identifier: (_) => /[A-Za-z_][A-Za-z0-9_]*/,
 
-    _sql_identifier: (_) => /[\p{L}\p{Nl}\p{No}_][\p{L}\p{N}_$]*/,
+    _sql_identifier: (_) => /[\p{L}\p{Nl}\p{No}_][\p{L}\p{N}\p{M}\u200c\u200d_$]*/, // marks: Hindi, Thai
 
     quoted_identifier: (_) => token(seq("`", repeat(choice(/[^`\n]/, "``")), "`")),
 
